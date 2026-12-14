@@ -2,8 +2,8 @@ package service
 
 import (
 	"errors"
+	"github.com/Cepat-Kilat-Teknologi/go-routeros/rest"
 	"github.com/gofiber/fiber/v2"
-	"github.com/sumitroajiprabowo/routerosv7-restfull-api"
 	"github.com/sumitroajiprabowo/routerosv7-service/exception"
 	"github.com/sumitroajiprabowo/routerosv7-service/model"
 	"github.com/sumitroajiprabowo/routerosv7-service/repository"
@@ -50,11 +50,8 @@ func (p *pppSecretService) GetDataByRemoteAddress(ctx *fiber.Ctx, ipAddr, userna
 func (p *pppSecretService) AddPPPSecret(ctx *fiber.Ctx, request request.CreatePPPoERequest) error {
 
 	// Check Authentication to Mikrotik Device
-	_, err := routerosv7_restfull_api.Auth(ctx.Context(), routerosv7_restfull_api.AuthConfig{
-		Host:     request.RouterIpAddr,   // Get Router IP Address from request body
-		Username: request.RouterUsername, // Get Router Username from request body
-		Password: request.RouterPassword, // Get Router Password from request body
-	})
+	_, err := rest.NewClient(request.RouterIpAddr, request.RouterUsername, request.RouterPassword).
+		Auth(ctx.Context())
 
 	// If error return 401 Unauthorized
 	if err != nil {
@@ -92,11 +89,8 @@ func (p *pppSecretService) AddPPPSecret(ctx *fiber.Ctx, request request.CreatePP
 // DeletePPPSecret is a function to delete PPP Secret from repository by remote address
 func (p *pppSecretService) DeletePPPSecret(ctx *fiber.Ctx, request request.DeletePPPoERequest) error {
 	// Check Authentication to Mikrotik Device
-	_, err := routerosv7_restfull_api.Auth(ctx.Context(), routerosv7_restfull_api.AuthConfig{
-		Host:     request.RouterIpAddr,   // Get Router IP Address from request body
-		Username: request.RouterUsername, // Get Router Username from request body
-		Password: request.RouterPassword, // Get Router Password from request body
-	})
+	_, err := rest.NewClient(request.RouterIpAddr, request.RouterUsername, request.RouterPassword).
+		Auth(ctx.Context())
 
 	// If error return 401 Unauthorized
 	if err != nil {

@@ -1,14 +1,14 @@
 module github.com/sumitroajiprabowo/routerosv7-service
 
-go 1.21.2
+go 1.26.11
 
 require (
+	github.com/Cepat-Kilat-Teknologi/go-routeros v0.5.0
 	github.com/go-playground/locales v0.14.1
 	github.com/go-playground/universal-translator v0.18.1
 	github.com/go-playground/validator/v10 v10.16.0
 	github.com/gofiber/contrib/swagger v1.1.0
 	github.com/gofiber/fiber/v2 v2.52.1
-	github.com/sumitroajiprabowo/routerosv7-restfull-api v1.0.0
 	github.com/swaggo/swag v1.16.2
 )
 
