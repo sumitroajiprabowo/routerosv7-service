@@ -3,8 +3,8 @@ package repository
 import (
 	"errors"
 	"fmt"
+	"github.com/Cepat-Kilat-Teknologi/go-routeros/rest"
 	"github.com/gofiber/fiber/v2"
-	"github.com/sumitroajiprabowo/routerosv7-restfull-api"
 	"github.com/sumitroajiprabowo/routerosv7-service/request"
 	"github.com/sumitroajiprabowo/routerosv7-service/utils"
 )
@@ -36,12 +36,8 @@ func (p *pppSecretRepository) GetDataByRemoteAddress(ctx *fiber.Ctx, ipAddr, use
 	// Command to get ppp secret by remote address
 	cmd := fmt.Sprintf("ppp/secret?remote-address=%s", remoteAddress)
 
-	/*
-		Get data from router os v7 device using routerosv7_restfull_api package and store it in data variable as
-		interface type and err variable as error type if error occurs when getting data from router os v7 device using
-		routerosv7_restfull_api package then return error message and if success return data and nil
-	*/
-	data, err := routerosv7_restfull_api.Print(ctx.Context(), ipAddr, username, password, cmd)
+	// Get the data from the router through the REST API.
+	data, err := rest.NewClient(ipAddr, username, password).Print(ctx.Context(), cmd)
 	utils.IfError(err) // If error return 404 Not Found
 
 	// Type asserts the response to []interface{} since that's what's expected
@@ -73,13 +69,9 @@ func (p *pppSecretRepository) AddPPPSecret(
 	// Command to add ppp secret
 	cmd := "ppp/secret"
 
-	/*
-		Add ppp secret to a router os v7 device using routerosv7_restfull_api package and store it in data variable as
-		map[string]interface{} type and err variable as error type if error occurs when adding ppp secret to a router os
-		v7 device using routerosv7_restfull_api package then return error message and if success return data and nil
-	*/
-	data, err := routerosv7_restfull_api.Add(ctx.Context(), request.RouterIpAddr, request.RouterUsername,
-		request.RouterPassword, cmd, []byte(payload))
+	// Add the PPP secret through the REST API.
+	data, err := rest.NewClient(request.RouterIpAddr, request.RouterUsername, request.RouterPassword).
+		Add(ctx.Context(), cmd, []byte(payload))
 
 	utils.IfError(err) // If error return 404 Not Found
 
@@ -99,8 +91,8 @@ func (p *pppSecretRepository) DeletePPPSecret(ctx *fiber.Ctx, id string, request
 	cmd := fmt.Sprintf("ppp/secret/%s", id)
 
 	// Create a new DeleteRequest using the constructor
-	_, err := routerosv7_restfull_api.Remove(ctx.Context(), request.RouterIpAddr, request.RouterUsername,
-		request.RouterPassword, cmd)
+	_, err := rest.NewClient(request.RouterIpAddr, request.RouterUsername, request.RouterPassword).
+		Remove(ctx.Context(), cmd)
 	if err == nil {
 		return err // Return error message
 	}
