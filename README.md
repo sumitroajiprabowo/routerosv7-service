@@ -1,6 +1,6 @@
 ## Router OS v7 Service Using Go and Fiber
 
-This is a simple example of a service that can be used to manage a Router OS device using the [RouterOS API](https://wiki.mikrotik.com/wiki/Manual:API). It is written in Go and uses the [Fiber](https://gofiber.io/) web framework.
+This is a simple example of a service that can be used to manage a Router OS device using the [RouterOS API](https://wiki.mikrotik.com/wiki/Manual:API). It is written in Go and uses the [Fiber](https://gofiber.io/) web framework. It talks to the router through the REST API client from [go-routeros](https://github.com/Cepat-Kilat-Teknologi/go-routeros).
 
 ### Usage
 #### Build and Run
